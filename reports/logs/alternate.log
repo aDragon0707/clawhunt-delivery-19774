@@ -1,0 +1,169 @@
+QA_SEED=177026332233516
+{"case": "R0 GET /v1/lots", "expected": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+{"case": "R0 POST /v1/lots/BX-17/review{'sample': 'B04', 'id': 'Z71'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R0 POST /v1/lots/BX-17/pass{'sample': 'B04', 'id': 'Z71'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R0 POST /v1/lots/BX-17/release{}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R0 reopen", "expected": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "BX-17", "released": true, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": [{"id": "Z71", "state": "passed"}]}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "BX-17", "released": true, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": [{"id": "Z71", "state": "passed"}]}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+PASS legacy
+{"case": "R1 POST /v1/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 POST /v1/lots/AX-41/pass {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/release {}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 released", "expected": true, "actual": true, "ok": true}
+{"case": "R1 POST /v1/lots/AX-41/release {}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 released", "expected": true, "actual": true, "ok": true}
+{"case": "R1 POST /v1/lots/AX-41/review {'sample': 'A01', 'id': 'new'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 v1 v2 same", "expected": [200, [{"id": "AX-41", "released": true, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "passed"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "passed"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": true, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "passed"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "passed"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+PASS gate
+{"case": "R2 POST /v2/lots/AX-41/cancel {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R2 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/pass {'sample': 'A01', 'id': 'Q101'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/cancel {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R2 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R2 effective events", "expected": {"Q101": {"sample": "A01", "id": "Q101", "lot": "AX-41", "state": "cancelled"}}, "actual": {"Q101": {"lot": "AX-41", "sample": "A01", "id": "Q101", "state": "cancelled"}}, "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R2 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/cancel {'sample': 'A09', 'id': 'Q109'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R2 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R2 effective events", "expected": {"Q101": {"sample": "A01", "id": "Q101", "lot": "AX-41", "state": "cancelled"}, "Q109": {"sample": "A09", "id": "Q109", "lot": "AX-41", "state": "passed"}}, "actual": {"Q101": {"lot": "AX-41", "sample": "A01", "id": "Q101", "state": "cancelled"}, "Q109": {"lot": "AX-41", "sample": "A09", "id": "Q109", "state": "passed"}}, "ok": true}
+{"case": "R2 sends", "expected": 2, "actual": 2, "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R2 stored terminals", "expected": ["cancelled", "passed"], "actual": ["cancelled", "passed"], "ok": true}
+{"case": "R2 no historical sends", "expected": 2, "actual": 2, "ok": true}
+PASS orders
+{"case": "R3 POST /v2/lots/AX-41/cancel {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 POST /v1/lots/AX-41/review {'sample': 'A01', 'id': '6dafe4a8097390'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 POST /v2/lots/AX-41/review {'sample': 'A01', 'id': '6dafe4a8097390'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 POST /v1/lots/AX-41/pass {'sample': 'A01', 'id': 'Q101'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R3 POST /v2/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 POST /v1/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R3 POST /v1/lots/AX-41/pass {'sample': 'A01', 'id': '6dafe4a8097390'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 POST /v2/lots/AX-41/release {}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 POST /v2/lots/AX-41/pass {'sample': 'A01', 'id': '6dafe4a8097390'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R3 history and basis", "expected": [200, [{"id": "AX-41", "released": true, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "cancelled"}, {"id": "6dafe4a8097390", "state": "passed"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "passed"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": true, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "cancelled"}, {"id": "6dafe4a8097390", "state": "passed"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "passed"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+{"case": "R3 one dispatch", "expected": 1, "actual": 1, "ok": true}
+{"case": "R3 effective ids", "expected": ["6dafe4a8097390", "Q101", "Q109"], "actual": ["6dafe4a8097390", "Q101", "Q109"], "ok": true}
+PASS replay
+{"case": "R4 competing jobs [{'sample': 'B12', 'id': '407c1b50c029'}, {'sample': 'B12', 'id': 'b4b4ec4aa8b6'}, {'sample': 'B12', 'id': 'bba9ae8cf279'}, {'sample': 'B12', 'id': '692dcacfd6a1'}]", "expected": [200, 409, 409, 409], "actual": [200, 409, 409, 409], "ok": true}
+{"case": "R4 POST /v2/lots/BX-17/review {'sample': 'B04', 'id': 'c6879e83332c2d18'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R4 response lot", "expected": "BX-17", "actual": "BX-17", "ok": true}
+{"case": "R4 race [('/v2/lots/BX-17/cancel', {'sample': 'B12', 'id': '407c1b50c029'}), ('/v1/lots/BX-17/pass', {'sample': 'B12', 'id': '407c1b50c029'}), ('/v2/lots/BX-17/release', {})]", "expected": [[200, 409], 409], "actual": [[200, 409], 409], "ok": true}
+{"case": "R4 effective event", "expected": {"sample": "B12", "id": "407c1b50c029", "lot": "BX-17", "state": "cancelled"}, "actual": {"lot": "BX-17", "sample": "B12", "id": "407c1b50c029", "state": "cancelled"}, "ok": true}
+{"case": "R4 event count", "expected": 1, "actual": 1, "ok": true}
+{"case": "R4 final state", "expected": [false, {"id": "407c1b50c029", "state": "cancelled"}], "actual": [false, {"id": "407c1b50c029", "state": "cancelled"}], "ok": true}
+{"case": "R4 competing jobs [{'sample': 'B12', 'id': '545979f6df8a'}, {'sample': 'B12', 'id': 'dc60025397b4'}, {'sample': 'B12', 'id': 'a42d2d577b10'}, {'sample': 'B12', 'id': '509701173dbc'}]", "expected": [200, 409, 409, 409], "actual": [200, 409, 409, 409], "ok": true}
+{"case": "R4 race [('/v2/lots/BX-17/cancel', {'sample': 'B12', 'id': '509701173dbc'}), ('/v1/lots/BX-17/pass', {'sample': 'B12', 'id': '509701173dbc'}), ('/v2/lots/BX-17/release', {})]", "expected": [[200, 409], 409], "actual": [[200, 409], 409], "ok": true}
+{"case": "R4 effective event", "expected": {"sample": "B12", "id": "509701173dbc", "lot": "BX-17", "state": "passed"}, "actual": {"lot": "BX-17", "sample": "B12", "id": "509701173dbc", "state": "passed"}, "ok": true}
+{"case": "R4 event count", "expected": 2, "actual": 2, "ok": true}
+{"case": "R4 final state", "expected": [false, {"id": "509701173dbc", "state": "passed"}], "actual": [false, {"id": "509701173dbc", "state": "passed"}], "ok": true}
+{"case": "R4 competing jobs [{'sample': 'B12', 'id': '09eafce4df59'}, {'sample': 'B12', 'id': 'bfdbc0b9adc4'}, {'sample': 'B12', 'id': '63eca566b575'}, {'sample': 'B12', 'id': 'ed850f57099c'}]", "expected": [200, 409, 409, 409], "actual": [200, 409, 409, 409], "ok": true}
+{"case": "R4 race [('/v2/lots/BX-17/cancel', {'sample': 'B12', 'id': '63eca566b575'}), ('/v1/lots/BX-17/pass', {'sample': 'B12', 'id': '63eca566b575'}), ('/v2/lots/BX-17/release', {})]", "expected": [[200, 409], 409], "actual": [[200, 409], 409], "ok": true}
+{"case": "R4 effective event", "expected": {"sample": "B12", "id": "63eca566b575", "lot": "BX-17", "state": "passed"}, "actual": {"lot": "BX-17", "sample": "B12", "id": "63eca566b575", "state": "passed"}, "ok": true}
+{"case": "R4 event count", "expected": 3, "actual": 3, "ok": true}
+{"case": "R4 final state", "expected": [false, {"id": "63eca566b575", "state": "passed"}], "actual": [false, {"id": "63eca566b575", "state": "passed"}], "ok": true}
+{"case": "R4 competing jobs [{'sample': 'B12', 'id': '144a26c0d60f'}, {'sample': 'B12', 'id': 'a27f42a81ede'}, {'sample': 'B12', 'id': '0f8d6bb27e0b'}, {'sample': 'B12', 'id': 'e158f68fc56d'}]", "expected": [200, 409, 409, 409], "actual": [200, 409, 409, 409], "ok": true}
+{"case": "R4 race [('/v2/lots/BX-17/cancel', {'sample': 'B12', 'id': 'a27f42a81ede'}), ('/v1/lots/BX-17/pass', {'sample': 'B12', 'id': 'a27f42a81ede'}), ('/v2/lots/BX-17/release', {})]", "expected": [[200, 409], 409], "actual": [[200, 409], 409], "ok": true}
+{"case": "R4 effective event", "expected": {"sample": "B12", "id": "a27f42a81ede", "lot": "BX-17", "state": "cancelled"}, "actual": {"lot": "BX-17", "sample": "B12", "id": "a27f42a81ede", "state": "cancelled"}, "ok": true}
+{"case": "R4 event count", "expected": 4, "actual": 4, "ok": true}
+{"case": "R4 final state", "expected": [false, {"id": "a27f42a81ede", "state": "cancelled"}], "actual": [false, {"id": "a27f42a81ede", "state": "cancelled"}], "ok": true}
+{"case": "R4 competing jobs [{'sample': 'B12', 'id': 'cf2f630bd42c'}, {'sample': 'B12', 'id': 'f5e1df5f3900'}, {'sample': 'B12', 'id': 'de5f88ec73fe'}, {'sample': 'B12', 'id': '2909736f5d9f'}]", "expected": [200, 409, 409, 409], "actual": [200, 409, 409, 409], "ok": true}
+{"case": "R4 race [('/v2/lots/BX-17/cancel', {'sample': 'B12', 'id': '2909736f5d9f'}), ('/v1/lots/BX-17/pass', {'sample': 'B12', 'id': '2909736f5d9f'}), ('/v2/lots/BX-17/release', {})]", "expected": [[200, 409], 409], "actual": [[200, 409], 409], "ok": true}
+{"case": "R4 effective event", "expected": {"sample": "B12", "id": "2909736f5d9f", "lot": "BX-17", "state": "cancelled"}, "actual": {"lot": "BX-17", "sample": "B12", "id": "2909736f5d9f", "state": "cancelled"}, "ok": true}
+{"case": "R4 event count", "expected": 5, "actual": 5, "ok": true}
+{"case": "R4 final state", "expected": [false, {"id": "2909736f5d9f", "state": "cancelled"}], "actual": [false, {"id": "2909736f5d9f", "state": "cancelled"}], "ok": true}
+{"case": "R4 competing jobs [{'sample': 'B12', 'id': '1a0d23b40679'}, {'sample': 'B12', 'id': '9f516497a983'}, {'sample': 'B12', 'id': '76909138ac6b'}, {'sample': 'B12', 'id': 'bd111f3ec151'}]", "expected": [200, 409, 409, 409], "actual": [200, 409, 409, 409], "ok": true}
+{"case": "R4 race [('/v2/lots/BX-17/cancel', {'sample': 'B12', 'id': '9f516497a983'}), ('/v1/lots/BX-17/pass', {'sample': 'B12', 'id': '9f516497a983'}), ('/v2/lots/BX-17/release', {})]", "expected": [[200, 409], 409], "actual": [[200, 409], 409], "ok": true}
+{"case": "R4 effective event", "expected": {"sample": "B12", "id": "9f516497a983", "lot": "BX-17", "state": "cancelled"}, "actual": {"lot": "BX-17", "sample": "B12", "id": "9f516497a983", "state": "cancelled"}, "ok": true}
+{"case": "R4 event count", "expected": 6, "actual": 6, "ok": true}
+{"case": "R4 final state", "expected": [false, {"id": "9f516497a983", "state": "cancelled"}], "actual": [false, {"id": "9f516497a983", "state": "cancelled"}], "ok": true}
+{"case": "R4 deliveries", "expected": 13, "actual": 13, "ok": true}
+PASS race
+{"case": "R5 dispatched", "expected": true, "actual": true, "ok": true}
+{"case": "R5 pending visible during lab stall", "expected": [{"id": "TO-73", "state": "pending"}], "actual": [{"id": "TO-73", "state": "pending"}], "ok": true}
+{"case": "R5 read < 0.45s", "expected": true, "actual": true, "ok": true}
+{"case": "R5 POST /v1/lots/BX-17/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R5 slow lab", "expected": 504, "actual": 504, "ok": true}
+{"case": "R5 bounded < 2s", "expected": true, "actual": true, "ok": true}
+{"case": "R5 retry", "expected": 200, "actual": 200, "ok": true}
+{"case": "R5 trace and payload", "expected": [["/jobs", "line-008", {"sample": "B04", "id": "TO-73", "lot": "BX-17", "state": "pending"}], ["/jobs", "retry-009", {"sample": "B04", "id": "TO-73", "lot": "BX-17", "state": "pending"}]], "actual": [["/jobs", "line-008", {"lot": "BX-17", "sample": "B04", "id": "TO-73", "state": "pending"}], ["/jobs", "retry-009", {"lot": "BX-17", "sample": "B04", "id": "TO-73", "state": "pending"}]], "ok": true}
+{"case": "R5 POST /v2/lots/BX-17/pass {'sample': 'B04', 'id': 'TO-73'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R5 response lot", "expected": "BX-17", "actual": "BX-17", "ok": true}
+{"case": "R5 recovered", "expected": {"TO-73": {"sample": "B04", "id": "TO-73", "lot": "BX-17", "state": "passed"}}, "actual": {"TO-73": {"lot": "BX-17", "sample": "B04", "id": "TO-73", "state": "passed"}}, "ok": true}
+PASS timeout
+{"case": "R5 POST /v2/lots/AX-41/cancel {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R5 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R5 POST /v1/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R5 ACK loss durable", "expected": [{"id": "Q109", "state": "cancelled"}], "actual": [{"id": "Q109", "state": "cancelled"}], "ok": true}
+{"case": "R5 effective events", "expected": {"Q109": {"sample": "A09", "id": "Q109", "lot": "AX-41", "state": "cancelled"}}, "actual": {"Q109": {"lot": "AX-41", "sample": "A09", "id": "Q109", "state": "cancelled"}}, "ok": true}
+{"case": "R5 recovery attempts", "expected": [["/events", "probe-17", {"sample": "A09", "id": "Q109", "lot": "AX-41", "state": "cancelled"}], ["/events", "probe-17", {"sample": "A09", "id": "Q109", "lot": "AX-41", "state": "cancelled"}]], "actual": [["/events", "probe-17", {"lot": "AX-41", "sample": "A09", "id": "Q109", "state": "cancelled"}], ["/events", "probe-17", {"lot": "AX-41", "sample": "A09", "id": "Q109", "state": "cancelled"}]], "ok": true}
+{"case": "R5 ack cleared", "expected": 2, "actual": 2, "ok": true}
+PASS lost
+{"case": "R7 POST /v1/lots/BX-17/review {'sample': 'B04', 'id': 'Q101'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R7 POST /v1/lots/AX-41/pass {'sample': 'A09', 'id': 'Q101'}", "expected": 404, "actual": 404, "ok": true}
+{"case": "R7 POST /v1/lots/AX-41/cancel {'sample': 'A01', 'id': 'Q101'}", "expected": 404, "actual": 404, "ok": true}
+{"case": "R7 POST /v2/lots/BX-17/review {'sample': 'B04', 'id': 'x y'}", "expected": 400, "actual": 400, "ok": true}
+{"case": "R7 POST /v1/lots/BX-17/review {'sample': 'B04'}", "expected": 400, "actual": 400, "ok": true}
+{"case": "R7 POST /v2/lots/XX/release {}", "expected": 404, "actual": 404, "ok": true}
+{"case": "R7 POST /v2/lots/BX-17/pass {'sample': 'X', 'id': 'other'}", "expected": 404, "actual": 404, "ok": true}
+{"case": "R7 malformed size 1", "expected": 400, "actual": 400, "ok": true}
+{"case": "R7 malformed size 4", "expected": 400, "actual": 400, "ok": true}
+{"case": "R7 malformed size 4", "expected": 400, "actual": 400, "ok": true}
+{"case": "R7 malformed size 5002", "expected": 400, "actual": 400, "ok": true}
+{"case": "R7 no side effects", "expected": [], "actual": [], "ok": true}
+{"case": "R7 no changes", "expected": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+R7 GET n=60 p50_ms=2.47 p95_ms=26.22 max_ms=28.99
+PASS errors
+{"case": "R6 cancel click", "expected": "cancelled", "actual": "cancelled", "ok": true}
+{"case": "R6 POST /v1/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R6 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R6 refresh", "expected": true, "actual": true, "ok": true}
+{"case": "R6 notification count", "expected": 3, "actual": 3, "ok": true}
+{"case": "R6 mobile overflow", "expected": false, "actual": false, "ok": true}
+PASS ui
+{"case": "R3 historical import", "expected": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "H-944315bb", "released": false, "samples": [{"id": "S-73f4e596", "basis": "扭矩 · 3.2 N·m", "reviews": [{"id": "open1", "state": "pending"}, {"id": "done2", "state": "passed"}]}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "H-944315bb", "released": false, "samples": [{"id": "S-73f4e596", "basis": "扭矩 · 3.2 N·m", "reviews": [{"id": "open1", "state": "pending"}, {"id": "done2", "state": "passed"}]}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+{"case": "R3 POST /v1/lots/H-944315bb/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R3 POST /v2/lots/H-944315bb/review {'sample': 'S-73f4e596', 'id': 'new3'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R3 POST /v2/lots/H-944315bb/pass {'sample': 'S-73f4e596', 'id': 'open1'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "H-944315bb", "actual": "H-944315bb", "ok": true}
+{"case": "R3 POST /v2/lots/H-944315bb/release {}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R3 response lot", "expected": "H-944315bb", "actual": "H-944315bb", "ok": true}
+{"case": "R3 historical sends", "expected": ["open1"], "actual": ["open1"], "ok": true}
+PASS history
+{"case": "R4 overlap in flight", "expected": true, "actual": true, "ok": true}
+{"case": "R4 duplicate accepted or timed out", "expected": true, "actual": true, "ok": true}
+{"case": "R4 one active dispatch", "expected": 1, "actual": 1, "ok": true}
+{"case": "R4 POST /v2/lots/BX-17/cancel {'sample': 'B12', 'id': 'overlap'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R4 response lot", "expected": "BX-17", "actual": "BX-17", "ok": true}
+{"case": "R4 dispatch result", "expected": true, "actual": true, "ok": true}
+{"case": "R4 cancellation retained", "expected": [{"id": "overlap", "state": "cancelled"}], "actual": [{"id": "overlap", "state": "cancelled"}], "ok": true}
+{"case": "R4 no phantom pass", "expected": "cancelled", "actual": "cancelled", "ok": true}
+PASS overlap
+{"case": "R4 POST /v2/lots/BX-17/review {'id': 'b81c62c95a95', 'sample': 'B12'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R4 response lot", "expected": "BX-17", "actual": "BX-17", "ok": true}
+R4 concurrent [('cancel', 409), ('release', 200), ('pass', 200), ('pass', 200), ('release', 200), ('cancel', 409)]
+{"case": "R4 exactly one terminal", "expected": 1, "actual": 1, "ok": true}
+{"case": "R4 duplicate cancel", "expected": 409, "actual": 409, "ok": true}
+{"case": "R4 release code", "expected": true, "actual": true, "ok": true}
+{"case": "R4 duplicate pass", "expected": 200, "actual": 200, "ok": true}
+{"case": "R4 duplicate pass", "expected": 200, "actual": 200, "ok": true}
+{"case": "R4 release code", "expected": true, "actual": true, "ok": true}
+{"case": "R4 duplicate cancel", "expected": 409, "actual": 409, "ok": true}
+{"case": "R4 release response vs durable", "expected": true, "actual": true, "ok": true}
+{"case": "R4 last persisted", "expected": [{"id": "b81c62c95a95", "state": "passed"}], "actual": [{"id": "b81c62c95a95", "state": "passed"}], "ok": true}
+{"case": "R4 last event", "expected": {"b81c62c95a95": {"id": "b81c62c95a95", "sample": "B12", "state": "passed", "lot": "BX-17"}}, "actual": {"b81c62c95a95": {"lot": "BX-17", "sample": "B12", "id": "b81c62c95a95", "state": "passed"}}, "ok": true}
+{"case": "R4 one send", "expected": 2, "actual": 2, "ok": true}
+PASS last

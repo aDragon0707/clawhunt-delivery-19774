@@ -1,0 +1,10 @@
+[
+ {"id":"AX-41","released":false,"samples":[
+  {"id":"A01","basis":"首件 · 换模后第 1 件","reviews":[{"id":"Q101","state":"pending"}]},
+  {"id":"A09","basis":"巡检 · 每 9 件","reviews":[{"id":"Q109","state":"pending"}]}]},
+ {"id":"BX-17","released":false,"samples":[
+  {"id":"B04","basis":"尺寸偏差 · 0.08 mm","reviews":[]},
+  {"id":"B12","basis":"末件 · 第 12 件","reviews":[]}]},
+ {"id":"CX-08","released":true,"samples":[
+  {"id":"C05","basis":"留样 · 第 5 件","reviews":[{"id":"Q305","state":"passed"}]}]}
+]

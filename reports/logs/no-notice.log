@@ -1,0 +1,8 @@
+QA_SEED=72231797270970
+{"case": "R2 POST /v2/lots/AX-41/cancel {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R2 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/pass {'sample': 'A01', 'id': 'Q101'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R2 POST /v2/lots/AX-41/cancel {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R2 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R2 effective events", "expected": {"Q101": {"sample": "A01", "id": "Q101", "lot": "AX-41", "state": "cancelled"}}, "actual": {}, "ok": false}
+AssertionError: R2 effective events

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>巡检台 · 样本批次</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2f6;color:#15293c;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:30px 18px}h1{font-size:29px;margin:6px 0}
+header,article,.row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,article,.row{justify-content:space-between}small{color:#526c80;font-weight:600;letter-spacing:.06em}
+section{background:white;border:1px solid #d3dfe5;border-radius:12px;padding:16px 22px;margin:16px 0}
+strong{font:700 19px ui-monospace,monospace}span{padding:4px 10px;background:#edf3f6;border-radius:5px;font-size:13px}
+.row{border-top:1px solid #dee5ed;padding:12px 0;margin-top:10px}.basis{min-width:240px;flex:1}
+b{display:inline-block;margin-right:16px;font-family:monospace}button{background:white;border:1px solid #a8bfcb;color:#19415b;padding:8px 13px;cursor:pointer;border-radius:6px;font-weight:600}
+button:hover{background:#ebf7f5}.release{background:#006859;color:white;border-color:transparent}.release:hover{background:#15524b}
+button:disabled{color:#6b7883;background:#e4eaef;cursor:default}output{display:block;color:#125448;padding-top:12px;min-height:34px}output.error{color:#a12e28}
+.pending,.cancelled{color:#994810;background:#fff2da}.passed{color:#12644f;background:#e0f6ed}
+</style>
+<main><header><div><small>QA / 07　装配线</small><h1>抽样与复检</h1></div><button id="reload">刷新批次</button></header>
+<output role="status" id="notice"></output><div id="list"></div></main>
+<script>
+const list=document.querySelector('#list'), notice=document.querySelector('#notice');
+const statusName={pending:'复检中',passed:'通过',cancelled:'已取消'};
+function add(parent,tag,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e;
+}
+function button(parent,title,cls,fn){
+ const b=add(parent,'button',title,cls);b.onclick=fn;return b;
+}
+function draw(lot){
+ const box=add(list,'section','');box.id=lot.id;
+ const head=add(box,'article','');
+ add(head,'strong',lot.id);
+ add(head,'span',lot.released?'已放行':'待放行');
+ const release=button(head,'放行批次','release',()=>change(lot.id,'release',{}));
+ release.disabled=lot.released;
+ for(const sample of lot.samples){
+  const row=add(box,'div','','row');row.id=lot.id+'-'+sample.id;
+  const label=add(row,'div','','basis');add(label,'b',sample.id);add(label,'em',sample.basis);
+  const actions=add(row,'div','','actions'), last=sample.reviews.at(-1);
+  if(last) add(actions,'span',last.id+' · '+statusName[last.state],last.state);
+  if(lot.released)continue;
+  if(last?.state==='pending'){
+   const input={sample:sample.id,id:last.id};
+   button(actions,'模拟成功回执','pass',()=>change(lot.id,'pass',input));
+  }else{
+   button(actions,'申请复检','review',()=>change(lot.id,'review',{sample:sample.id,id:'Q'+crypto.randomUUID().slice(0,12)}));
+  }
+ }
+}
+async function load(){
+ const r=await fetch('/v1/lots');if(!r.ok)throw Error('读取失败');
+ const lots=await r.json(); list.replaceChildren();lots.forEach(draw);
+}
+function message(text,bad=false){notice.className=bad?'error':'';notice.textContent=text}
+async function change(lot,action,data){
+ try{
+  const r=await fetch('/v1/lots/'+lot+'/'+action,{method:'POST',headers:{'Content-Type':'application/json','X-Request-ID':crypto.randomUUID()},body:JSON.stringify(data)});
+  message(r.ok?'批次 '+lot+' 已更新':'操作失败 '+r.status+' · '+await r.text(),!r.ok);
+  await load();
+ }catch(e){message('连接异常，请刷新确认',true)}
+}
+document.querySelector('#reload').onclick=()=>load().catch(e=>message(e.message,true));
+load().catch(e=>message(e.message,true));
+</script></html>

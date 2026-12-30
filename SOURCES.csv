@@ -1,0 +1,14 @@
+scope,origin,version_or_reference,license_or_basis,training_evaluation_analysis_adaptation
+workspace/**; solution/**; alternatives/**,AI generated Go HTML CSS JS for this scenario,manifest SHA-256,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+task/**; README.md; RIGHTS.md; SOURCES.csv,AI generated scenario and documentation,manifest SHA-256,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+fixtures/**,synthetic non-production data,seed.json,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+verifier/**; tools/**,AI generated harness and lock from installed versions,manifest SHA-256,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+reports/**; MANIFEST.sha256,local execution and AI analysis,logs/results.json,"Owner confirmed, see RIGHTS.md","permitted for client: training, evaluation, internal analysis and adaptation"
+licenses/Go-*,https://go.dev/dl/,1.27.5 windows amd64,Go LICENSE and PATENTS,external runtime only; terms apply
+licenses/Python-*,https://www.python.org/downloads/release/python-31210/,3.12.10,Python LICENSE,external runtime only; terms apply
+licenses/playwright-*,https://pypi.org/project/playwright/1.63.0/,1.63.0,Apache-2.0,external tool only; terms apply
+licenses/greenlet-*,https://pypi.org/project/greenlet/3.5.6/,3.5.6,MIT AND PSF-2.0,external tool only; terms apply
+licenses/pyee-*,https://pypi.org/project/pyee/13.0.1/,13.0.1,MIT,external tool only; terms apply
+licenses/typing_extensions-*,https://pypi.org/project/typing-extensions/4.16.0/,4.16.0,PSF-2.0,external tool only; terms apply
+browser (not bundled),https://www.google.com/chrome/,159.0.8154.113,installed Chrome terms,external tool only; excluded from materials
+ACCEPTANCE_REVIEW.md,Gemini-assisted technical review,MANIFEST.sha256,RIGHTS.md,"permitted for client: training, evaluation, internal analysis and adaptation"

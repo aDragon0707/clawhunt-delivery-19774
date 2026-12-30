@@ -1,0 +1,51 @@
+[
+  {
+    "name": "baseline",
+    "command": "python -B -X utf8 verifier/check.py workspace legacy old_ui",
+    "exit": 0,
+    "expected_failure": null,
+    "assertions": 6
+  },
+  {
+    "name": "unchanged",
+    "command": "python -B -X utf8 verifier/check.py workspace ",
+    "exit": 1,
+    "expected_failure": "R1 POST",
+    "assertions": 6
+  },
+  {
+    "name": "ui-only",
+    "command": "python -B -X utf8 verifier/check.py ui-only ",
+    "exit": 1,
+    "expected_failure": "R1 POST",
+    "assertions": 6
+  },
+  {
+    "name": "sample-only",
+    "command": "python -B -X utf8 verifier/check.py sample-only gate history",
+    "exit": 1,
+    "expected_failure": "R3 POST",
+    "assertions": 17
+  },
+  {
+    "name": "no-notice",
+    "command": "python -B -X utf8 verifier/check.py no-notice orders",
+    "exit": 1,
+    "expected_failure": "R2 effective",
+    "assertions": 6
+  },
+  {
+    "name": "solution",
+    "command": "python -B -X utf8 verifier/check.py solution ",
+    "exit": 0,
+    "expected_failure": null,
+    "assertions": 154
+  },
+  {
+    "name": "alternate",
+    "command": "python -B -X utf8 verifier/check.py alternate ",
+    "exit": 0,
+    "expected_failure": null,
+    "assertions": 154
+  }
+]

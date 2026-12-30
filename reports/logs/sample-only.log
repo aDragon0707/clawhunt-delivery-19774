@@ -1,0 +1,20 @@
+QA_SEED=151739953417988
+{"case": "R1 POST /v1/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 POST /v1/lots/AX-41/pass {'sample': 'A01', 'id': 'Q101'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/release {}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/pass {'sample': 'A09', 'id': 'Q109'}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 POST /v2/lots/AX-41/release {}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 released", "expected": true, "actual": true, "ok": true}
+{"case": "R1 POST /v1/lots/AX-41/release {}", "expected": 200, "actual": 200, "ok": true}
+{"case": "R1 response lot", "expected": "AX-41", "actual": "AX-41", "ok": true}
+{"case": "R1 released", "expected": true, "actual": true, "ok": true}
+{"case": "R1 POST /v1/lots/AX-41/review {'sample': 'A01', 'id': 'new'}", "expected": 409, "actual": 409, "ok": true}
+{"case": "R1 v1 v2 same", "expected": [200, [{"id": "AX-41", "released": true, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "passed"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "passed"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": true, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "passed"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "passed"}]}]}, {"id": "BX-17", "released": false, "samples": [{"id": "B04", "basis": "尺寸偏差 · 0.08 mm", "reviews": []}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+PASS gate
+{"case": "R3 historical import", "expected": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "H-bcb36228", "released": false, "samples": [{"id": "S-2b0b864d", "basis": "扭矩 · 3.2 N·m", "reviews": [{"id": "open1", "state": "pending"}, {"id": "done2", "state": "passed"}]}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "actual": [200, [{"id": "AX-41", "released": false, "samples": [{"id": "A01", "basis": "首件 · 换模后第 1 件", "reviews": [{"id": "Q101", "state": "pending"}]}, {"id": "A09", "basis": "巡检 · 每 9 件", "reviews": [{"id": "Q109", "state": "pending"}]}]}, {"id": "H-bcb36228", "released": false, "samples": [{"id": "S-2b0b864d", "basis": "扭矩 · 3.2 N·m", "reviews": [{"id": "open1", "state": "pending"}, {"id": "done2", "state": "passed"}]}, {"id": "B12", "basis": "末件 · 第 12 件", "reviews": []}]}, {"id": "CX-08", "released": true, "samples": [{"id": "C05", "basis": "留样 · 第 5 件", "reviews": [{"id": "Q305", "state": "passed"}]}]}]], "ok": true}
+{"case": "R3 POST /v1/lots/H-bcb36228/release {}", "expected": 409, "actual": 200, "ok": false}
+AssertionError: R3 POST /v1/lots/H-bcb36228/release {}
